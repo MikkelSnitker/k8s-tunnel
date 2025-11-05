@@ -1,0 +1,7 @@
+[workspace]
+resolver = "3"
+members = [ "controller","kubectl-tunnel", "lib", "tunnel"]
+
+
+[workspace.dependencies]
+lib = { path = "lib/" }

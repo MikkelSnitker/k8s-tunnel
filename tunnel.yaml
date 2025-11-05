@@ -1,0 +1,30 @@
+apiVersion: example.mikkel.dev/v1
+kind: Tunnel
+metadata:
+  name: demo
+spec:
+  volumes: 
+  - name: host-vol
+    hostPath: 
+      path: /host
+
+  container: 
+    image: rust
+    name: 'demo-1'
+    ports:
+    - containerPort: 80
+      protocol: TCP
+    command:
+      - sleep
+      - infinity
+    workingDir: /host
+    volumeMounts:
+      - name: host-vol
+        mountPath: /host
+  overlay_network: 172.16.32.0/24
+  networks: 
+    - 10.244.0.0/16
+    - 10.96.0.0/12
+  dns:
+    - search: "svc.cluster.local"
+      nameServer: 10.96.0.10

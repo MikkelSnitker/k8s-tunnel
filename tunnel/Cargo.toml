@@ -1,0 +1,16 @@
+[package]
+name = "tunnel"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+tokio = { version = "1.46.1", features = ["full"] }
+tokio-util = { version = "0.7.15", features = ["codec"] }
+tun = { version = "0.8.3", features = ["async"] }
+lib = {workspace = true}
+futures = "0.3.31"
+packet = "0.1.4"
+libc = "0.2.174"
+byteorder = "1.5.0"
+serde_yaml = "0.9.34"
